@@ -3,15 +3,6 @@ import { db } from './db'
 import { newId } from './id'
 import type { CategoryId, Coordinates, Entry, PhotoRecord, PlaceInfo } from '../types'
 
-/**
- * JSON backup / restore.
- *
- * Photos are embedded as data URLs so a single file contains the complete
- * journal. On import the thumbnails are regenerated rather than stored twice,
- * which keeps the file smaller and guarantees the thumbnail pipeline keeps
- * working if its settings ever change.
- */
-
 export interface BackupPhoto {
   dataUrl: string
   mime: string
@@ -85,7 +76,6 @@ export function isWanderlogBackup(value: unknown): value is BackupFile {
   return candidate.app === 'wanderlog' && Array.isArray(candidate.entries)
 }
 
-/** Triggers a download of the whole journal and returns the entry count. */
 export async function downloadBackup(): Promise<number> {
   const backup = await buildBackup()
   const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })

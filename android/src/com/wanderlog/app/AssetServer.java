@@ -21,18 +21,6 @@ import java.util.concurrent.Executors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-/**
- * Serves the bundled web app from the APK over http://127.0.0.1.
- *
- * A tiny local server is used instead of file:// because Chromium treats
- * http://127.0.0.1 as a secure, first-party origin: IndexedDB, the service
- * worker, geolocation and getUserMedia all behave exactly as they do on the
- * deployed PWA, while the assets never leave the device.
- *
- * Assets are read once into memory. The primary reader opens the APK itself as
- * a zip file, which is immune to AssetManager path quirks; AssetManager is only
- * a fallback.
- */
 public class AssetServer {
 
     private static final String TAG = "WanderlogServer";
@@ -111,18 +99,10 @@ public class AssetServer {
         Log.i(TAG, "assets: " + loadReport + " index=" + files.containsKey("www/index.html"));
     }
 
-    /**
-     * Primary loader: the web build is also packaged as res/raw/www.zip, which
-     * is read through the resource table. Resources are always available to the
-     * app (the launcher icon and label come from the same table), so this works
-     * even on installers where the assets directory is not readable.
-     */
     private int loadFromRawResource() {
         int count = 0;
         try {
-            // Copy the raw resource to a real file first: ZipFile reads the
-            // central directory, which is far more reliable on device than
-            // streaming the nested zip through ZipInputStream.
+
             java.io.File cached = new java.io.File(context.getCacheDir(), "wanderlog-www.zip");
             InputStream raw = context.getResources().openRawResource(R.raw.www);
             try {
@@ -177,6 +157,10 @@ public class AssetServer {
         return count;
     }
 
+    public byte[] readFromAssets(String assetPath) {
+        return readAsset(assetPath);
+    }
+
     private byte[] readAsset(String path) {
         InputStream input = null;
         try {
@@ -189,7 +173,7 @@ public class AssetServer {
                 try {
                     input.close();
                 } catch (IOException ignored) {
-                    // ignore
+
                 }
             }
         }
@@ -212,7 +196,7 @@ public class AssetServer {
                 serverSocket = socket;
                 port = candidate;
             } catch (IOException ignored) {
-                // Port busy: try the next one.
+
             }
         }
         if (serverSocket == null) {
@@ -248,7 +232,7 @@ public class AssetServer {
         try {
             if (serverSocket != null) serverSocket.close();
         } catch (IOException ignored) {
-            // Nothing to do on shutdown.
+
         }
     }
 
@@ -282,9 +266,7 @@ public class AssetServer {
 
     public String mimeTypeOf(String assetPath) {
         String type = mimeType(assetPath);
-        // WebResourceResponse expects a bare type such as "text/html"; a
-        // "text/html; charset=utf-8" value makes some WebView versions treat
-        // the page as plain text and show its source instead of rendering it.
+
         int semicolon = type.indexOf(';');
         return semicolon >= 0 ? type.substring(0, semicolon) : type;
     }
@@ -316,12 +298,12 @@ public class AssetServer {
                 int secondSpace = request.indexOf(' ', firstSpace + 1);
                 if (secondSpace > firstSpace) path = request.substring(firstSpace + 1, secondSpace);
             }
-            // Some WebView/proxy configurations send an absolute request URI.
+
             if (path.startsWith("http://") || path.startsWith("https://")) {
                 try {
                     path = new java.net.URI(path).getPath();
                 } catch (Exception ignored) {
-                    // keep the original value
+
                 }
             }
             int query = path.indexOf('?');
@@ -338,8 +320,7 @@ public class AssetServer {
             byte[] body = files.get(ASSET_ROOT + path);
             if (body == null) body = files.get(ASSET_ROOT + "/assets" + path);
             if (body == null) {
-                // Only navigation requests fall back to the SPA shell; a missing
-                // script or image must stay a 404 instead of turning into HTML.
+
                 boolean wantsHtml = request.toLowerCase().contains("accept: text/html");
                 boolean hasExtension = path.lastIndexOf('.') > path.lastIndexOf('/');
                 if (!hasExtension || wantsHtml) {

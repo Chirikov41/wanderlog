@@ -14,11 +14,6 @@ function buildText(entry: Entry): string {
   return lines.join('\n')
 }
 
-/**
- * Uses the Web Share API where it exists (Android Chrome, iOS Safari), sharing
- * the photo as a real file when the browser supports file sharing. On desktop
- * browsers the text is copied to the clipboard instead.
- */
 export async function shareEntry(entry: Entry): Promise<ShareResult> {
   const text = buildText(entry)
   const navigatorWithShare = navigator as Navigator & {

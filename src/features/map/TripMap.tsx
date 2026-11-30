@@ -16,14 +16,6 @@ const TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 const ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 
-/**
- * Leaflet map rendered from entry coordinates.
- *
- * Markers are `divIcon`s (plain DOM, styled by CSS) so no marker image assets
- * are needed and the category colour comes straight from lib/categories.ts.
- * The map instance is created once per mount; markers are diffed in a second
- * effect keyed by a signature of the entries.
- */
 export function TripMap({
   entries,
   selectedId = null,

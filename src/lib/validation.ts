@@ -6,13 +6,6 @@ export type EntryErrors = Partial<Record<EntryField, string>>
 export const TITLE_MAX = 80
 export const NOTES_MAX = 1200
 
-/**
- * Client-side validation for the capture/edit form.
- *
- * A memory needs either a coordinate pair or a typed place name — the app is
- * designed to keep working when location permission is denied, so we do not
- * force the API to be available.
- */
 export function validateEntryDraft(draft: EntryDraft): EntryErrors {
   const errors: EntryErrors = {}
   const title = draft.title.trim()

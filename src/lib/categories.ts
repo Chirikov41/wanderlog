@@ -3,16 +3,12 @@ import type { CategoryId } from '../types'
 export interface CategoryMeta {
   id: CategoryId
   label: string
-  /** Solid colour used for pins, chips and charts. */
+
   colour: string
-  /** Tinted background used behind the colour. */
+
   soft: string
 }
 
-/**
- * A deliberately small, travel-flavoured taxonomy. Keeping it fixed makes the
- * filter row predictable and gives the map pins a meaningful colour code.
- */
 export const CATEGORIES: CategoryMeta[] = [
   { id: 'coast', label: 'Coast', colour: '#2f7f92', soft: '#dceef2' },
   { id: 'mountain', label: 'Mountain', colour: '#4b7a52', soft: '#e2efdf' },

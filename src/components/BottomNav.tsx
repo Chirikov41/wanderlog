@@ -16,12 +16,6 @@ const TABS: Tab[] = [
   { to: '/settings', label: 'Settings', icon: 'sliders' },
 ]
 
-/**
- * Bottom navigation with a raised capture button.
- *
- * The bar is part of the app frame (not a floating overlay), so it respects the
- * iOS home-indicator safe area and never covers the last card in the journal.
- */
 export function BottomNav() {
   const navigate = useNavigate()
 

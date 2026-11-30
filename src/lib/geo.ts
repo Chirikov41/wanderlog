@@ -1,6 +1,5 @@
 import type { LatLng } from '../types'
 
-/** Mean Earth radius in kilometres (IUGG). */
 const EARTH_RADIUS_KM = 6371.0088
 const DEG_TO_RAD = Math.PI / 180
 
@@ -8,13 +7,6 @@ export function toRadians(degrees: number): number {
   return degrees * DEG_TO_RAD
 }
 
-/**
- * Great-circle distance between two points, in kilometres.
- *
- * Wanderlog records a "distance travelled" figure in Stats. It is the sum of
- * straight-line hops between consecutive memories rather than a road route,
- * which is why the UI labels it "as the crow flies".
- */
 export function haversineKm(from: LatLng, to: LatLng): number {
   const dLat = toRadians(to.lat - from.lat)
   const dLng = toRadians(to.lng - from.lng)
@@ -34,7 +26,6 @@ export function totalDistanceKm(points: LatLng[]): number {
   return total
 }
 
-/** Initial bearing from `from` to `to`, normalised to 0–360 degrees. */
 export function bearingDegrees(from: LatLng, to: LatLng): number {
   const lat1 = toRadians(from.lat)
   const lat2 = toRadians(to.lat)
@@ -63,17 +54,12 @@ const COMPASS_POINTS = [
   'NNW',
 ] as const
 
-/** Converts any heading into a 16-point compass label. */
 export function compassPoint(degrees: number): string {
   const normalised = ((degrees % 360) + 360) % 360
   const index = Math.round(normalised / 22.5) % COMPASS_POINTS.length
   return COMPASS_POINTS[index]
 }
 
-/**
- * Human-friendly distance. Metres for short hops, kilometres beyond that, and
- * a compact "k" form once the number gets long.
- */
 export function formatDistance(km: number): string {
   if (!Number.isFinite(km) || km < 0) return '—'
   if (km < 1) return `${Math.round(km * 1000)} m`

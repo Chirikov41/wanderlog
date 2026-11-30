@@ -14,17 +14,6 @@ interface CameraSheetProps {
   onCapture: (photo: PhotoRecord) => void
 }
 
-/**
- * Full-screen camera sheet.
- *
- * Three paths are offered, in order of quality:
- *  1. live `getUserMedia` preview (rear camera by default) with a canvas capture;
- *  2. the operating system's camera app through `<input capture>`;
- *  3. the photo library through a plain file input.
- *
- * Paths 2 and 3 are the fallback when permission is denied or the browser has
- * no MediaDevices API (for example on an insecure origin).
- */
 export function CameraSheet({ open, onClose, onCapture }: CameraSheetProps) {
   const { videoRef, status, error, canFlip, isLive, start, stop, flip, capture } = useCamera()
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null)

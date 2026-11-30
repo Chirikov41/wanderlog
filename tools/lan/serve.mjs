@@ -147,6 +147,22 @@ const httpServer = http.createServer((req, res) => {
     fs.createReadStream(path.join(CERT, 'ca.crt')).pipe(res)
     return
   }
+  if (req.url === '/wanderlog-demo-backup.json') {
+    const file = path.join(WORKSPACE, 'submission', 'wanderlog-demo-backup.json')
+    if (!fs.existsSync(file)) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
+      res.end('Demo backup not generated yet.')
+      return
+    }
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Content-Disposition': 'attachment; filename="wanderlog-demo-backup.json"',
+      'Content-Length': fs.statSync(file).size,
+      'Cache-Control': 'no-store, no-cache, must-revalidate',
+    })
+    fs.createReadStream(file).pipe(res)
+    return
+  }
   if (req.url === '/Wanderlog.apk' || /^\/Wanderlog-[\d.]+\.apk$/.test(req.url)) {
     if (!fs.existsSync(APK)) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })

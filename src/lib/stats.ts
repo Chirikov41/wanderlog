@@ -12,10 +12,6 @@ const EMPTY_CATEGORIES: Record<CategoryId, number> = {
   other: 0,
 }
 
-/**
- * Derives every headline number shown on the Stats screen and the Journal
- * header. Kept pure so it is cheap to memoise and easy to test.
- */
 export function summarise(entries: Entry[]): JournalSummary {
   const sorted = [...entries].sort((a, b) => a.visitedAt - b.visitedAt)
   const categories: Record<CategoryId, number> = { ...EMPTY_CATEGORIES }
@@ -55,10 +51,6 @@ export function summarise(entries: Entry[]): JournalSummary {
   }
 }
 
-/**
- * Buckets entries into the last `months` calendar months (oldest first) so the
- * Stats screen can draw a simple activity column chart.
- */
 export function monthlyActivity(
   entries: Entry[],
   months = 6,

@@ -14,13 +14,6 @@ function isStandalone(): boolean {
   )
 }
 
-/**
- * Install flow for the PWA.
- *
- * Chromium fires `beforeinstallprompt`, which we hold on to so a button in
- * Settings can trigger the native install sheet later. iOS has no such event,
- * so the UI falls back to "Share → Add to Home Screen" instructions.
- */
 export function useInstallPrompt() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null)
   const [installed, setInstalled] = useState(isStandalone)

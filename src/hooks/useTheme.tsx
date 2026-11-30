@@ -25,16 +25,11 @@ function readStoredMode(): ThemeMode {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (stored === 'light' || stored === 'dark' || stored === 'system') return stored
   } catch {
-    // Private browsing can block localStorage — fall back to the system theme.
+
   }
   return 'system'
 }
 
-/**
- * Theme is applied as `data-theme` on <html>, which the CSS variables in
- * styles/tokens.css key off. The choice persists in localStorage so the app
- * reopens in the same appearance.
- */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<ThemeMode>(readStoredMode)
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() =>
@@ -65,7 +60,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(STORAGE_KEY, next)
     } catch {
-      // Ignore storage failures; the in-memory theme still applies.
+
     }
   }, [])
 

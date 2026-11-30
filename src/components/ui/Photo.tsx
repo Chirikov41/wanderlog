@@ -9,11 +9,6 @@ interface PhotoProps {
   eager?: boolean
 }
 
-/**
- * Renders a stored photo. Lists use the 480px thumbnail; the detail hero uses
- * the full-size blob. Blob URLs are created and revoked inside `useObjectUrl`,
- * which is what keeps long scrolling sessions from leaking memory.
- */
 export function Photo({ photo, alt, variant = 'card', eager = false }: PhotoProps) {
   const source = variant === 'hero' ? (photo?.blob ?? null) : (photo?.thumb ?? photo?.blob ?? null)
   const url = useObjectUrl(source)

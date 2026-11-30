@@ -1,9 +1,8 @@
 import { newId } from './id'
 import type { PhotoRecord } from '../types'
 
-/** Longest edge kept for the full-size copy stored in IndexedDB. */
 export const FULL_EDGE = 1600
-/** Longest edge for the list thumbnail. */
+
 export const THUMB_EDGE = 480
 const FULL_QUALITY = 0.82
 const THUMB_QUALITY = 0.7
@@ -17,11 +16,6 @@ interface LoadedImage {
   release: () => void
 }
 
-/**
- * Decodes a blob into something canvas can draw. `createImageBitmap` is the
- * fast path (it decodes off the main thread); Safari and older browsers fall
- * back to an <img> element.
- */
 async function loadImage(blob: Blob): Promise<LoadedImage> {
   if (typeof createImageBitmap === 'function') {
     try {
@@ -33,7 +27,7 @@ async function loadImage(blob: Blob): Promise<LoadedImage> {
         release: () => bitmap.close(),
       }
     } catch {
-      // Some formats cannot be decoded by createImageBitmap — fall through.
+
     }
   }
 
@@ -89,14 +83,6 @@ async function renderScaled(
   return { blob: await canvasToBlob(canvas, quality), width, height }
 }
 
-/**
- * Turns any picked/captured image into the two JPEG blobs Wanderlog stores:
- * a full-size record (max 1600 px) and a 480 px thumbnail.
- *
- * Re-encoding keeps the IndexedDB footprint small — a 4 MB phone photo usually
- * becomes ~250 kB — and strips EXIF metadata such as GPS coordinates that the
- * user may not expect to be duplicated.
- */
 export async function createPhotoRecord(
   input: Blob,
   source: PhotoRecord['source'],
@@ -120,7 +106,6 @@ export async function createPhotoRecord(
   }
 }
 
-/** Grabs the current camera frame as a JPEG blob. */
 export async function captureVideoFrame(video: HTMLVideoElement): Promise<Blob> {
   const width = video.videoWidth
   const height = video.videoHeight

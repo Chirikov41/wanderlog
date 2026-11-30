@@ -1,12 +1,3 @@
-/**
- * A tiny id helper.
- *
- * `crypto.randomUUID()` is only exposed in secure contexts. Wanderlog is often
- * opened over plain HTTP during local development (`http://192.168.x.x`), where
- * the browser hides it, so we fall back to `getRandomValues` and finally to
- * `Math.random`. The result still looks like a v4 UUID, which keeps the
- * IndexedDB keys uniform.
- */
 export function newId(): string {
   const cryptoApi = globalThis.crypto
   if (cryptoApi && typeof cryptoApi.randomUUID === 'function') {

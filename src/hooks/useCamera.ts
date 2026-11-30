@@ -12,13 +12,6 @@ const CAMERA_ERRORS: Record<string, string> = {
   SecurityError: 'The camera is blocked because the page is not served over HTTPS.',
 }
 
-/**
- * Live camera preview and still capture through `navigator.mediaDevices`.
- *
- * The stream is attached to a <video> element by ref, and every capture is a
- * canvas snapshot of the current frame. Tracks are always stopped when the
- * preview closes, so the phone camera light does not stay on.
- */
 export function useCamera() {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const streamRef = useRef<MediaStream | null>(null)
@@ -67,8 +60,7 @@ export function useCamera() {
           try {
             await video.play()
           } catch {
-            // Autoplay can be rejected until the user interacts; the <video>
-            // element keeps the stream and will paint once it plays.
+
           }
         }
 

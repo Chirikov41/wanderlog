@@ -1,8 +1,3 @@
-/**
- * Small formatting helpers. All of them are pure so they can be unit tested
- * without a DOM (see tests/format.test.ts).
- */
-
 const DATE_FORMATTER = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'short',
@@ -22,22 +17,18 @@ const MINUTE = 60_000
 const HOUR = 60 * MINUTE
 const DAY = 24 * HOUR
 
-/** 14 Jun 2026 */
 export function formatDate(timestamp: number): string {
   return DATE_FORMATTER.format(new Date(timestamp))
 }
 
-/** Sunday, 14 June 2026 */
 export function formatLongDate(timestamp: number): string {
   return LONG_DATE_FORMATTER.format(new Date(timestamp))
 }
 
-/** Jun */
 export function formatMonth(timestamp: number): string {
   return MONTH_FORMATTER.format(new Date(timestamp))
 }
 
-/** "just now", "12 min ago", "3 h ago", "5 d ago", or an absolute date. */
 export function formatRelative(timestamp: number, now: number = Date.now()): string {
   const diff = now - timestamp
   if (!Number.isFinite(diff)) return '—'

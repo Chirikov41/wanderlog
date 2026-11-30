@@ -23,10 +23,6 @@ import { LocationCard } from './LocationCard'
 
 type LookupState = 'idle' | 'loading' | 'done' | 'failed'
 
-/**
- * One form for both "create" and "edit": `/new` and `/edit/:id` render the same
- * screen, and React Router supplies the id that switches the repository call.
- */
 export function EntryFormPage() {
   const { id } = useParams<{ id: string }>()
   const editing = Boolean(id)
@@ -44,7 +40,6 @@ export function EntryFormPage() {
   const geo = useGeolocation({ autoStart: !editing })
   const compass = useDeviceOrientation()
 
-  // Prefill the form once the entry has been read from IndexedDB.
   useEffect(() => {
     if (!editing || ready) return
     if (existing === undefined) return
@@ -57,8 +52,6 @@ export function EntryFormPage() {
     setReady(true)
   }, [editing, ready, existing, navigate, toast])
 
-  // Resolve a place name the first time a fix arrives, unless the user has
-  // already typed one. The geocoder is throttled and cached in lib/geocode.ts.
   const geoKey = geo.coords
     ? `${geo.coords.lat.toFixed(4)},${geo.coords.lng.toFixed(4)}`
     : null

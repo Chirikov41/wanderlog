@@ -27,14 +27,6 @@ import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Native shell for Wanderlog.
- *
- * The web build is bundled inside the APK and served from a loopback HTTP
- * server, which gives the WebView a secure first-party origin. That is what
- * allows IndexedDB, geolocation and getUserMedia to work without a network or
- * any external hosting.
- */
 public class MainActivity extends Activity {
 
     private static final String TAG = "Wanderlog";
@@ -60,7 +52,7 @@ public class MainActivity extends Activity {
 
         server = new AssetServer(this);
         if (!server.hasIndex()) {
-            // Surface the problem instead of showing a blank page.
+
             android.widget.TextView message = new android.widget.TextView(this);
             message.setPadding(48, 96, 48, 48);
             message.setTextSize(14f);
@@ -135,20 +127,17 @@ public class MainActivity extends Activity {
                 Uri url = request.getUrl();
                 String host = url.getHost();
                 if (host != null && host.equals("nominatim.openstreetmap.org")) {
-                    // The reverse geocoder does not answer CORS preflight from a
-                    // WebView origin, so fetch it natively and add the header.
+
                     return proxyGeocoder(url.toString());
                 }
                 if (host == null || !host.equals("appassets.androidplatform.net")) {
-                    // Map tiles, fonts and every other remote asset must go to the
-                    // network untouched; only the bundled app is served from memory.
+
                     return null;
                 }
                 String path = url.getPath();
                 if (path == null || path.isEmpty()) path = "/";
                 if (path.equals("/")) path = "/index.html";
-                // The APK does not need a service worker; serving 404 keeps the
-                // page outside a worker's control, where interception applies.
+
                 if (path.equals("/sw.js")) {
                     return new WebResourceResponse(
                             "text/plain",
@@ -160,10 +149,15 @@ public class MainActivity extends Activity {
                 }
                 byte[] body = server.get("www" + path);
                 if (body == null) {
-                    // The inlined bundle resolves its lazy chunks relative to the
-                    // document, so /TripMap-*.js arrives at the root instead of
-                    // /assets/; look there as well.
+
                     body = server.get("www/assets" + path);
+                }
+                if (body == null) {
+
+                    body = server.readFromAssets("www" + path);
+                }
+                if (body == null) {
+                    body = server.readFromAssets("www/assets" + path);
                 }
                 String servedPath = path;
                 if (body == null) {
@@ -204,7 +198,7 @@ public class MainActivity extends Activity {
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, uri));
                 } catch (Exception ignored) {
-                    // No app can open this link.
+
                 }
                 return true;
             }
@@ -330,12 +324,6 @@ public class MainActivity extends Activity {
         });
     }
 
-    /**
-     * Reverse geocoding is a cross-origin fetch. The public Nominatim endpoint
-     * does not always answer with Access-Control-Allow-Origin, which blocks the
-     * request when the page origin is the WebView asset host. Fetching it here
-     * and adding the header keeps the feature working.
-     */
     private WebResourceResponse proxyGeocoder(String target) {
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         headers.put("Access-Control-Allow-Origin", "*");

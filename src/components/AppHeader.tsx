@@ -11,10 +11,6 @@ interface AppHeaderProps {
   subtitle?: string
 }
 
-/**
- * Sticky top bar for inner screens. `back` falls back to the journal when there
- * is no history (for example when an entry page is opened from a bookmark).
- */
 export function AppHeader({ title, eyebrow, back = false, actions, subtitle }: AppHeaderProps) {
   const navigate = useNavigate()
 

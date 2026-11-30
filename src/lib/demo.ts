@@ -2,15 +2,6 @@ import { createEntry } from './entries.repo'
 import { createPhotoRecord } from './image'
 import type { CategoryId, Coordinates, EntryDraft, PlaceInfo } from '../types'
 
-/**
- * Sample data for the "Load sample trip" action in Settings.
- *
- * The brief asks for a mobile app that can be demonstrated end-to-end, and a
- * brand-new install has an empty journal. This seeds a small Scottish trip so a
- * marker can show the map, the stats and the photo pipeline immediately. It uses
- * the exact same repository path as a user-created memory.
- */
-
 interface DemoSeed {
   title: string
   notes: string

@@ -11,11 +11,6 @@ interface SheetProps {
   variant?: 'default' | 'camera' | 'compact'
 }
 
-/**
- * Bottom sheet used for the camera, the confirm dialogs and the iOS install
- * help. Rendering through a portal keeps it above the app's stacking context;
- * Escape, the backdrop and the close button all dismiss it.
- */
 export function Sheet({ open, onClose, title, children, variant = 'default' }: SheetProps) {
   useEffect(() => {
     if (!open) return

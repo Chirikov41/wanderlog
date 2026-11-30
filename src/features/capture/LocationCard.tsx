@@ -24,11 +24,6 @@ interface LocationCardProps {
   placeError?: string
 }
 
-/**
- * The "Where were you?" block: GPS status, coordinates, facing direction and
- * the editable place metadata. Split out from the form page so the page itself
- * stays readable.
- */
 export function LocationCard({
   status,
   coords,

@@ -1,9 +1,5 @@
 import type { ReactNode, SVGProps } from 'react'
 
-/**
- * A tiny hand-rolled icon set (24px grid, 1.7 stroke) so the app has zero icon
- * dependencies and every glyph inherits `currentColor`.
- */
 const ICON_PATHS = {
   compass: (
     <>

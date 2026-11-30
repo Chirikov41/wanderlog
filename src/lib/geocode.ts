@@ -1,16 +1,6 @@
 import { db } from './db'
 import type { PlaceInfo } from '../types'
 
-/**
- * Reverse geocoding through Nominatim (OpenStreetMap).
- *
- * Three rules keep this polite and reliable:
- *  1. Ask at most once per second, as the Nominatim usage policy requires.
- *  2. Cache every answer in IndexedDB, keyed by a rounded coordinate, so the
- *     same spot is never requested twice.
- *  3. Never block the form — on failure the user simply types the place name.
- */
-
 const ENDPOINT = 'https://nominatim.openstreetmap.org/reverse'
 const MIN_INTERVAL_MS = 1100
 
@@ -23,7 +13,6 @@ interface NominatimResponse {
 let lastRequestAt = 0
 const inflight = new Map<string, Promise<PlaceInfo | null>>()
 
-/** ~110 m of precision is plenty for a place-name lookup and improves the cache hit rate. */
 export function placeCacheKey(lat: number, lng: number): string {
   return `${lat.toFixed(3)},${lng.toFixed(3)}`
 }

@@ -22,15 +22,6 @@ const OPTIONS: PositionOptions = {
   maximumAge: 5_000,
 }
 
-/**
- * Wraps the Geolocation API with the extra states a real UI needs
- * (idle / locating / ready / error / unsupported) and cleans the watch up
- * when the screen unmounts.
- *
- * A continuous `watchPosition` is used instead of a single reading because the
- * accuracy circle on the capture screen keeps tightening while the user holds
- * the phone still — and the heading attribute updates as they turn.
- */
 export function useGeolocation(options: { autoStart?: boolean } = {}) {
   const { autoStart = true } = options
   const [snapshot, setSnapshot] = useState<GeolocationSnapshot>({

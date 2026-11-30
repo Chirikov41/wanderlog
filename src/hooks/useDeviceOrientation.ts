@@ -10,13 +10,6 @@ interface OrientationEventConstructor {
   requestPermission?: () => Promise<'granted' | 'denied'>
 }
 
-/**
- * Compass heading from the Device Orientation API.
- *
- * Android exposes an absolute heading straight away; iOS 13+ only grants it
- * after `DeviceOrientationEvent.requestPermission()` inside a user gesture, so
- * the UI shows an explicit "Enable compass" button when that is required.
- */
 export function useDeviceOrientation() {
   const [heading, setHeading] = useState<number | null>(null)
   const [permission, setPermission] = useState<OrientationPermission>('unknown')
@@ -32,8 +25,7 @@ export function useDeviceOrientation() {
       return
     }
     if (typeof orientation.alpha === 'number') {
-      // `alpha` rotates counter-clockwise around the z axis, so invert it to
-      // get a compass bearing.
+
       setHeading((360 - orientation.alpha) % 360)
     }
   }, [])
