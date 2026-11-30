@@ -3,8 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  // A relative base means the built app runs from any sub-path,
-  // e.g. GitHub Pages /wanderlog/, Netlify, Vercel or a local preview server.
+
   base: './',
   plugins: [
     react(),
@@ -45,8 +44,7 @@ export default defineConfig({
         clientsClaim: true,
         runtimeCaching: [
           {
-            // Map tiles are cached as they are viewed, so places you have
-            // already explored still render when you are offline.
+
             urlPattern: /^https:\/\/[abc]\.tile\.openstreetmap\.org\/.*/i,
             handler: 'CacheFirst',
             options: {
@@ -56,8 +54,7 @@ export default defineConfig({
             },
           },
           {
-            // Reverse geocoding results are also cached by the app itself
-            // (see src/lib/geocode.ts); this is a second safety net.
+
             urlPattern: /^https:\/\/nominatim\.openstreetmap\.org\/.*/i,
             handler: 'NetworkFirst',
             options: {
