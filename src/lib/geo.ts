@@ -68,7 +68,6 @@ export function formatDistance(km: number): string {
   return `${(km / 1000).toFixed(1)}k km`
 }
 
-/** 55.9533° N, 3.1883° W */
 export function formatCoordinates(point: LatLng, decimals = 4): string {
   const lat = `${Math.abs(point.lat).toFixed(decimals)}° ${point.lat >= 0 ? 'N' : 'S'}`
   const lng = `${Math.abs(point.lng).toFixed(decimals)}° ${point.lng >= 0 ? 'E' : 'W'}`
@@ -77,7 +76,6 @@ export function formatCoordinates(point: LatLng, decimals = 4): string {
 
 export type AccuracyBand = 'high' | 'medium' | 'low' | 'unknown'
 
-/** Groups a Geolocation accuracy figure so the UI can colour-code it. */
 export function accuracyBand(metres: number | null | undefined): AccuracyBand {
   if (typeof metres !== 'number' || !Number.isFinite(metres)) return 'unknown'
   if (metres <= 30) return 'high'

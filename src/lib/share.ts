@@ -36,7 +36,6 @@ export async function shareEntry(entry: Entry): Promise<ShareResult> {
       return 'shared'
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') return 'cancelled'
-      // Any other failure falls back to the clipboard below.
     }
   }
 

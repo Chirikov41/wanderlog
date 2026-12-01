@@ -1,12 +1,3 @@
-// Serves the production build over HTTPS on the local network, so a phone can
-// install the PWA and use geolocation and the camera (both need a secure
-// context). It also serves the CA certificate over plain HTTP at :8080 so the
-// phone can download and trust it without any cable or cloud service.
-//
-//   node tools/lan/serve.mjs
-//
-// Then open the HTTPS address printed in the terminal on the phone.
-
 import fs from 'node:fs'
 import http from 'node:http'
 import https from 'node:https'

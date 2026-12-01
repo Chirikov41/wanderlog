@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Screen-level styles
-   ========================================================================== */
-
-/* --- Journal ---------------------------------------------------------- */
-
 .journal-head {
   display: flex;
   flex-direction: column;
@@ -270,8 +264,6 @@
   }
 }
 
-/* --- Capture / edit form --------------------------------------------- */
-
 .photo-slot {
   overflow: hidden;
   border-radius: 26px;
@@ -395,8 +387,6 @@
   backdrop-filter: blur(14px);
   transform: translateX(-50%);
 }
-
-/* --- Location panel --------------------------------------------------- */
 
 .location__head {
   display: flex;
@@ -532,8 +522,6 @@ html[data-theme='dark'] .accuracy--medium {
 .location__hint--ok {
   color: var(--ok);
 }
-
-/* --- Camera ----------------------------------------------------------- */
 
 .sheet--camera {
   align-items: stretch;
@@ -722,8 +710,6 @@ html[data-theme='dark'] .accuracy--medium {
   flex: 1;
 }
 
-/* --- Entry detail ----------------------------------------------------- */
-
 .entry-hero {
   position: relative;
   height: min(56vh, 470px);
@@ -907,8 +893,6 @@ html[data-theme='dark'] .accuracy--medium {
   font-weight: 650;
 }
 
-/* --- Leaflet ---------------------------------------------------------- */
-
 .leaflet-container {
   background: var(--surface-2);
   font-family: var(--font-sans);
@@ -958,8 +942,6 @@ html[data-theme='dark'] .leaflet-control-attribution a {
     0 0 0 6px rgba(255, 255, 255, 0.28),
     0 3px 10px rgba(0, 0, 0, 0.45);
 }
-
-/* --- Map screen ------------------------------------------------------- */
 
 .page--map {
   padding: 0;
@@ -1096,8 +1078,6 @@ html[data-theme='dark'] .leaflet-control-attribution a {
   color: var(--brand-ink);
   flex: none;
 }
-
-/* --- Stats ------------------------------------------------------------ */
 
 .metric-grid {
   display: grid;
@@ -1253,8 +1233,6 @@ html[data-theme='dark'] .leaflet-control-attribution a {
   color: var(--muted);
   font-size: 11.5px;
 }
-
-/* --- Settings --------------------------------------------------------- */
 
 .settings-group {
   display: flex;
@@ -1416,8 +1394,6 @@ html[data-theme='dark'] .leaflet-control-attribution a {
   background: var(--danger-soft);
   color: var(--danger);
 }
-
-/* --- Misc ------------------------------------------------------------- */
 
 .center-block {
   display: flex;

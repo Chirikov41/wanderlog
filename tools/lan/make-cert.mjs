@@ -1,11 +1,3 @@
-// Generates a local CA and a server certificate for this machine's LAN IP.
-//
-//   node tools/lan/make-cert.mjs
-//
-// The CA is created once (cert/ca.crt). Re-run this script whenever the machine's
-// IP address changes: it re-issues only the server certificate, signed by the same
-// CA, so the phone does not need to install anything again.
-
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'

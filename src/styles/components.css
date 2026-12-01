@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Reusable components
-   ========================================================================== */
-
-/* --- Buttons ---------------------------------------------------------- */
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -120,8 +114,6 @@
   background: var(--surface-2);
 }
 
-/* --- Chips ------------------------------------------------------------ */
-
 .chip-row {
   display: flex;
   gap: 8px;
@@ -177,8 +169,6 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-
-/* --- Form fields ------------------------------------------------------ */
 
 .field {
   display: flex;
@@ -270,8 +260,6 @@
   padding-right: 8px;
 }
 
-/* --- Spinner ---------------------------------------------------------- */
-
 .spinner {
   display: inline-block;
   flex: none;
@@ -287,8 +275,6 @@
     transform: rotate(360deg);
   }
 }
-
-/* --- Rating ----------------------------------------------------------- */
 
 .rating {
   display: inline-flex;
@@ -320,8 +306,6 @@
   gap: 1px;
 }
 
-/* --- Segmented control ------------------------------------------------ */
-
 .segmented {
   display: flex;
   gap: 4px;
@@ -348,8 +332,6 @@
   color: var(--ink);
   box-shadow: var(--shadow-sm);
 }
-
-/* --- Sheet ------------------------------------------------------------ */
 
 .sheet {
   position: fixed;
@@ -465,8 +447,6 @@
   }
 }
 
-/* --- Toasts ----------------------------------------------------------- */
-
 .toasts {
   position: fixed;
   left: 50%;
@@ -513,8 +493,6 @@
   }
 }
 
-/* --- Update banner ---------------------------------------------------- */
-
 .update-banner {
   position: fixed;
   top: max(12px, env(safe-area-inset-top));
@@ -549,8 +527,6 @@
   color: inherit;
   opacity: 0.7;
 }
-
-/* --- Empty state ------------------------------------------------------ */
 
 .empty {
   display: flex;
@@ -617,8 +593,6 @@
   margin-top: 10px;
 }
 
-/* --- Photos ----------------------------------------------------------- */
-
 .photo {
   display: block;
   width: 100%;
@@ -635,8 +609,6 @@
     linear-gradient(140deg, var(--surface-2), var(--brand-soft)),
     var(--surface-2);
 }
-
-/* --- Skeleton --------------------------------------------------------- */
 
 .skeleton {
   border-radius: 16px;
@@ -658,8 +630,6 @@
     background-position: 0 0;
   }
 }
-
-/* --- App header ------------------------------------------------------- */
 
 .app-header {
   position: sticky;
@@ -719,8 +689,6 @@
   align-items: center;
   gap: 4px;
 }
-
-/* --- Bottom tab bar --------------------------------------------------- */
 
 .tab-bar {
   position: fixed;

@@ -82,10 +82,6 @@ async function requestPlace(
   }
 }
 
-/**
- * Resolves coordinates to a place name. Returns `null` when the network is
- * unavailable or the service has no answer — callers treat that as "unknown".
- */
 export async function reverseGeocode(
   lat: number,
   lng: number,
@@ -97,7 +93,6 @@ export async function reverseGeocode(
     const cached = await db.places.get(key)
     if (cached) return cached.place
   } catch {
-    // If IndexedDB is unavailable we still try the network.
   }
 
   const existing = inflight.get(key)
@@ -110,7 +105,6 @@ export async function reverseGeocode(
   return task
 }
 
-/** Builds a "Somewhere near 55.95, -3.19" label for entries without a name. */
 export function describeCoordinates(lat: number, lng: number): string {
   return `Near ${lat.toFixed(2)}, ${lng.toFixed(2)}`
 }

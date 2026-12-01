@@ -121,7 +121,6 @@ export function TripMap({
         animate: false,
       })
     }
-    // `signature` captures every field used above.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signature, interactive])
 

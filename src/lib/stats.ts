@@ -79,7 +79,6 @@ export function monthlyActivity(
   return buckets
 }
 
-/** Most-used categories, highest first — powers the Stats bars. */
 export function categoryBreakdown(entries: Entry[]): { id: CategoryId; label: string; colour: string; count: number }[] {
   const counts = summarise(entries).categories
   return CATEGORIES.map((category) => ({

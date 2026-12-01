@@ -39,7 +39,6 @@ export function formatRelative(timestamp: number, now: number = Date.now()): str
   return formatDate(timestamp)
 }
 
-/** 1.4 MB / 812 kB / 97 bytes */
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes < 0) return '—'
   if (bytes < 1024) return `${Math.round(bytes)} bytes`
@@ -49,7 +48,6 @@ export function formatBytes(bytes: number): string {
   return `${mb < 10 ? mb.toFixed(1) : Math.round(mb)} MB`
 }
 
-/** 1 memory / 3 memories */
 export function formatCount(count: number, singular: string, plural?: string): string {
   return `${count} ${count === 1 ? singular : (plural ?? `${singular}s`)}`
 }
@@ -60,7 +58,6 @@ export function truncate(text: string, maxLength: number): string {
   return `${clean.slice(0, Math.max(0, maxLength - 1)).trimEnd()}…`
 }
 
-/** Local-time yyyy-mm-dd for <input type="date">. */
 export function toDateInputValue(timestamp: number): string {
   const date = new Date(timestamp)
   const month = `${date.getMonth() + 1}`.padStart(2, '0')
@@ -68,7 +65,6 @@ export function toDateInputValue(timestamp: number): string {
   return `${date.getFullYear()}-${month}-${day}`
 }
 
-/** Parses yyyy-mm-dd at local noon so time zones cannot shift the date. */
 export function fromDateInputValue(value: string): number | null {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
   if (!match) return null
@@ -89,7 +85,6 @@ export function greeting(date: Date = new Date()): string {
   return 'Good evening'
 }
 
-/** Used when building Leaflet divIcon markup from user-entered text. */
 export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
