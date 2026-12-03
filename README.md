@@ -12,6 +12,16 @@ TypeScript progressive web app that uses two hardware APIs (Geolocation and Came
 compass and vibration APIs as extras), stores every memory in IndexedDB with full CRUD, and keeps
 working offline through a Workbox service worker.
 
+## Download
+
+| What | Link | Notes |
+| --- | --- | --- |
+| **Android APK** | [Wanderlog-2.5.apk](https://github.com/Chirikov41/wanderlog/raw/main/release/Wanderlog-2.5.apk) | 3.7 MB, signed, `minSdk 23` |
+| **Live PWA** | [chirikov41.github.io/wanderlog](https://chirikov41.github.io/wanderlog/) | Chrome or Safari → *Add to Home Screen* |
+
+On an Android phone, open the APK link, download the file, tap it and allow installation from an
+unknown source when prompted. Nothing else is needed: the app has no backend and works offline.
+
 | Journal | Map | Capture |
 | --- | --- | --- |
 | ![Journal screen](docs/screenshots/01-journal.png) | ![Map screen](docs/screenshots/03-map.png) | ![Capture screen](docs/screenshots/11-capture-filled.png) |
@@ -20,6 +30,7 @@ working offline through a Workbox service worker.
 
 ## Contents
 
+- [Download](#download)
 - [Features](#features)
 - [How the coursework requirements are met](#how-the-coursework-requirements-are-met)
 - [Tech stack](#tech-stack)
