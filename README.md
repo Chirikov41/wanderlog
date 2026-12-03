@@ -245,12 +245,19 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 # -> submission/Wanderlog.apk
 ```
 
-Requires JDK 17 and Android SDK build-tools 34. The output is a signed ~3.3 MB APK
+Requires JDK 17 and Android SDK build-tools 34. The output is a signed ~3.7 MB APK
 (`minSdk 23`, `targetSdk 34`).
 
+### Download and install
+
+A signed build is committed to the repository, so the app can be installed without building it:
+
+**[release/Wanderlog-2.5.apk](release/Wanderlog-2.5.apk)** — open this link on an Android phone,
+download the file, then open it and allow "install from unknown sources" when prompted.
+
 Version numbers: the web app reports **1.0.0** (`src/lib/constants.ts`), while the Android
-container is versioned separately in `android/AndroidManifest.xml` (currently **2.4**,
-versionCode 15). Both strings are intentional: one is the semantic app version, the other tracks
+container is versioned separately in `android/AndroidManifest.xml` (currently **2.5**,
+versionCode 16). Both strings are intentional: one is the semantic app version, the other tracks
 the packaging shell.
 
 ---
