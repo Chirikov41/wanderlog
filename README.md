@@ -53,7 +53,7 @@ unknown source when prompted. Nothing else is needed: the app has no backend and
 
 - Card list of memories ordered by the date visited, with category filter chips and full-text search
   across titles, notes and place names.
-- An empty state that can seed a seven-place sample trip around Scotland (useful for a demo).
+- An empty state that can seed a seven-memory sample trip around Scotland (useful for a demo).
 
 **Capture**
 
@@ -215,8 +215,9 @@ It uses Pillow + numpy to paint six "travel poster" landscapes and the rounded c
 
 ## Using the app
 
-1. **First run** — the journal is empty. Tap **Load a sample trip** to add seven memories around
-   Scotland, or **Log a place** to start your own.
+1. **First run** — the journal is empty. Tap **Load a sample trip** to add seven example memories around
+   Scotland, or **Log a place** to start your own. The demo video records one more memory on the phone,
+   so its journal shows eight.
 2. **Capture a memory** — tap the raised **+**, allow location, take or choose a photo, edit the
    auto-filled place name, add a title/notes/rating and save.
 3. **Browse** — search or filter the journal; tap a card for the full story and map.
